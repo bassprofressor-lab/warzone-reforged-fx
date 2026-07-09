@@ -1,0 +1,54 @@
+[b][size=150]Warzone Reforged FX — a cinematic shader overhaul (4.7.0, Vulkan)[/size][/b]
+
+Hi all,
+
+I've been reworking Warzone's Vulkan shaders to give the game a modern, filmic look —
+and it's finally in a state worth sharing. It's a plain [b]--mod[/b] archive: it overlays
+the shaders on top of the game and [b]does not touch base.wz[/b] or any core file, so it's
+fully reversible (just launch without the mod).
+
+[b]Screenshots[/b]
+[img]REPLACE_WITH_SCREENSHOT_URL_1[/img]
+[img]REPLACE_WITH_SCREENSHOT_URL_2[/img]
+[i](before / after)[/i]
+
+[b]What it does[/b]
+[list]
+[*][b]AgX filmic tonemapping[/b] + exposure — natural highlight roll-off instead of harsh clipping
+[*][b]Multi-scale bloom[/b] with a soft-knee bright pass — smooth, wide glow
+[*][b]GGX / Cook-Torrance specular[/b] on units, terrain and water (replaces the old Gaussian/Blinn lobes), with Fresnel grazing highlights
+[*][b]God rays[/b] + a [b]lens flare[/b] that is masked by the real sky brightness at the sun (so it never bleeds over terrain or at night)
+[*][b]Enhanced water[/b] — GGX sun glitter + finer ripple detail on the existing scrolling normals
+[*][b]Enhanced sky[/b] — richer skybox + subtle procedural clouds
+[*]CAS sharpening, color grade + split-toning, unit rim light, point-light boost, atmospheric haze, vignette, dithering
+[/list]
+
+[b]Requirements[/b]
+[list]
+[*]Warzone 2100 [b]4.7.0[/b]
+[*][b]Vulkan[/b] backend (Options → Graphics → Backend → Vulkan). This overrides the Vulkan shaders only.
+[*]Any modern GPU (SPIR-V is vendor-neutral).
+[/list]
+
+[b]Install[/b]
+[list=1]
+[*]Download [b]WarzoneReforgedFX.wz[/b] (link below).
+[*]Drop it into [i]%APPDATA%\Warzone 2100 Project\Warzone 2100\mods\4.7.0\global\[/i]
+[*]Launch with [i]warzone2100.exe --mod=WarzoneReforgedFX.wz[/i]
+[/list]
+Pairs nicely with HD-model packs — just pass both, e.g.
+[i]--mod=ARmod_4.0.1.wz --mod=WarzoneReforgedFX.wz[/i]
+
+[b]Multiplayer[/b]: it changes rendering only (no stats/units/rules — no desync, no advantage),
+but WZ still flags any mod, so use it for campaign/skirmish and launch clean for ranked MP.
+
+[b]Notes[/b]: pinned to 4.7.0 (a future shader-interface change may need a rebuild); Vulkan only;
+effects that need engine-side buffers (SSAO, DoF, motion blur, real SSR, TAA) are out of scope
+for a shader-only mod.
+
+[b]Download & source (GPL-2.0-or-later)[/b]
+GitHub: https://github.com/bassprofressor-lab/warzone-reforged-fx
+Everything is open — GLSL sources + build scripts are in the repo, so you can tune the look
+and rebuild the .wz yourself.
+
+Feedback and screenshots from your maps very welcome!

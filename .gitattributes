@@ -1,0 +1,6 @@
+# keep shader/text sources LF so builds are byte-reproducible across platforms
+* text=auto eol=lf
+*.wz binary
+*.spv binary
+*.png binary
+*.jpg binary
